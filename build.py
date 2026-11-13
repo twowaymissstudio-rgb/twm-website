@@ -61,6 +61,13 @@ def page(title, desc, body, p, canonical, og_image):
     return f"""<!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (GTM-5WL5Q8TC). Keep this first inside <head>, once per page. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5WL5Q8TC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
