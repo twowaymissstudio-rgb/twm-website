@@ -64,6 +64,52 @@
   ],
   "listings": [
     {
+      "slug": "lawrylodge",
+      "title": "Larwry Lodge",
+      "category": "city",
+      "location": "Wisconsin",
+      "specs": [
+        [
+          "Hole",
+          ""
+        ],
+        [
+          "Par",
+          ""
+        ],
+        [
+          "Yards",
+          ""
+        ]
+      ],
+      "description": [
+        "Inspired by Bearskin Lake in Oneida County, Wisconsin, this dimensional artwork captures the lake's distinctive shoreline, underwater contours, and surrounding landscape in beautifully layered wood."
+      ],
+      "photos": [
+        [
+          "new-listing-mweya1io.jpg",
+          "Photo"
+        ],
+        [
+          "new-listing-mweybu05.jpg",
+          "Photo"
+        ],
+        [
+          "new-listing-mweygla9.jpg",
+          "Photo"
+        ],
+        [
+          "new-listing-mweyh2pz.jpg",
+          "Photo"
+        ],
+        [
+          "new-listing-mweyhtw3.jpg",
+          "Photo"
+        ]
+      ],
+      "etsy": "https://www.etsy.com/listing/4612926288/custom-3d-wooden-lake-map-personalized?ref=listings_manager_grid"
+    },
+    {
       "slug": "seville-14",
       "title": "Seville #14 Plaque",
       "category": "hole",
