@@ -35,6 +35,34 @@
     });
   }
 
+  /* ---------- home: rotating banners ---------- */
+  const ban = $(".banners");
+  if (ban) {
+    const slides = $$(".slide", ban), dots = $$(".dots button", ban);
+    let bi = 0, timer = null;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const go = (i) => {
+      bi = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle("on", k === bi); s.setAttribute("aria-hidden", String(k !== bi)); });
+      dots.forEach((d, k) => d.setAttribute("aria-current", String(k === bi)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => { if (!still && slides.length > 1 && !timer) timer = setInterval(() => go(bi + 1), 6000); };
+    dots.forEach((d) => (d.onclick = () => { go(+d.dataset.i); stop(); start(); }));
+    ban.addEventListener("mouseenter", stop);
+    ban.addEventListener("mouseleave", start);
+    ban.addEventListener("focusin", stop);
+    ban.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    let bx = null;
+    ban.addEventListener("touchstart", (e) => { bx = e.touches[0].clientX; stop(); }, { passive: true });
+    ban.addEventListener("touchend", (e) => {
+      if (bx !== null) { const dx = e.changedTouches[0].clientX - bx; if (Math.abs(dx) > 40) go(bi + (dx < 0 ? 1 : -1)); }
+      bx = null; start();
+    });
+    start();
+  }
+
   /* ---------- home: shop filters ---------- */
   const grid = $("#shopgrid");
   if (grid) {

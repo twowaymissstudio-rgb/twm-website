@@ -19,6 +19,8 @@ GitHub rebuilds the site and publishes it about a minute after you push. You can
 - Photos: `img/` holds the large versions (about 1600px) and `img/t/` the thumbnails (about 800px). The editor makes both sizes when you add a photo.
 - `editor.html`, `build.py` and this README are not published. Only the site itself goes live.
 
+Banners: the rotating strip at the top of the home page comes from `home.banners` in `listings.json` (image, alt text, link). Banner images live in `img/banners/` at 2172×724, with a `-m` copy at 1086×362 for phones. The logo and favicon live in `img/brand/`.
+
 Categories: `ace` (hole-in-one), `hole` (signature holes), `course` (course maps), `city` (city & coast).
 
 Don't edit `index.html` or the `listing/` pages by hand. They're rebuilt every time the site is published.
