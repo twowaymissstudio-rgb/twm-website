@@ -44,16 +44,17 @@ def check_photos():
         for f, _ in l["photos"]:
             if not os.path.exists(os.path.join(ROOT, "img", f)):
                 missing.append(f"{l['slug']}: img/{f}")
-    for f in [HOME.get("hero"), HOME.get("city_cover")] + [x[0] for x in HOME.get("process", [])] + [x[0] for x in DATA.get("delivered", [])]:
+    for f in [HOME.get("hero"), HOME.get("city_cover")] + [x[0] for x in HOME.get("process", [])] + [x[0] for x in DATA.get("delivered", [])] + [b["image"] for b in HOME.get("banners", [])]:
         if f and not os.path.exists(os.path.join(ROOT, "img", f)):
             missing.append(f"home page: img/{f}")
     if missing:
         raise SystemExit("Missing photos:\n  " + "\n  ".join(missing))
 
 
-LOGO = ('<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'
-        '<circle cx="20" cy="20" r="18" stroke-width="1.4"/>'
-        '<path d="M8 20h24M8 20l6-6M8 20l6 6M32 20l-6-6M32 20l-6 6"/></svg>')
+def logo(p):
+    """Two Way Miss Studio logo: green on light pages, cream in dark mode."""
+    return (f'<img class="logo logo-light" src="{p}img/brand/logo-green.png" width="512" height="457" alt="Two Way Miss Studio">'
+            f'<img class="logo logo-dark" src="{p}img/brand/logo-cream.png" width="512" height="457" alt="" aria-hidden="true">')
 
 
 def page(title, desc, body, p, canonical, og_image):
@@ -80,13 +81,15 @@ def page(title, desc, body, p, canonical, og_image):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" type="image/png" href="{p}img/brand/favicon.png">
+<link rel="apple-touch-icon" href="{p}img/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="{p}style.css">
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="mark" href="{p}./" aria-label="Two Way Miss Studio home">{LOGO}
-    <span><b>Two Way Miss</b><small>Golf course art · Gilbert, AZ</small></span></a>
+  <a class="mark" href="{p}./" aria-label="Two Way Miss Studio home">{logo(p)}
+    <small>Golf course art<br>Gilbert, AZ</small></a>
   <nav aria-label="Sections">
     <a href="{p}./#shop">Shop</a><a href="{p}./#process">Process</a><a href="{p}./#commission">Commission</a>
     <a href="{e(SITE['etsy'])}" target="_blank" rel="noopener">Etsy ↗</a>
@@ -126,6 +129,32 @@ def card(l, p):
 </a>"""
 
 
+def banners():
+    """Rotating banner strip at the top of the home page (home.banners in listings.json)."""
+    items = HOME.get("banners", [])
+    if not items:
+        return ""
+    slides, dots = [], []
+    for i, b in enumerate(items):
+        img = b["image"]
+        small = img.rsplit(".", 1)[0] + "-m." + img.rsplit(".", 1)[1]
+        has_small = os.path.exists(os.path.join(ROOT, "img", small))
+        srcset = f' srcset="img/{e(small)} 1086w, img/{e(img)} 2172w" sizes="(max-width:1180px) 100vw, 1180px"' if has_small else ""
+        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        pic = f'<img src="img/{e(img)}"{srcset} width="2172" height="724" alt="{e(b.get("alt", ""))}" {load}>'
+        inner = f'<a href="{e(b["link"])}">{pic}</a>' if b.get("link") else pic
+        slides.append(f'<li class="slide{" on" if i == 0 else ""}" aria-hidden="{"false" if i == 0 else "true"}">{inner}</li>')
+        dots.append(f'<button type="button" data-i="{i}" aria-label="Show banner {i + 1} of {len(items)}" aria-current="{"true" if i == 0 else "false"}"></button>')
+    return f"""
+<section class="banners" aria-roledescription="carousel" aria-label="Featured work">
+  <ul class="slides">
+    {chr(10).join(slides)}
+  </ul>
+  <div class="dots">{''.join(dots)}</div>
+</section>
+"""
+
+
 def build_index():
     by_cat = {c: [l for l in LISTINGS if l["category"] == c] for c in CATS}
     cover = lambda c, fallback: by_cat[c][0]["photos"][0][0] if by_cat[c] else fallback
@@ -140,7 +169,7 @@ def build_index():
     delivered = "".join(f'<img src="img/t/{e(f)}" alt="{e(a)}" loading="lazy">' for f, a in DATA["delivered"])
     types = "".join(f"<option>{e(t)}</option>" for t in
                     ["Hole-in-one plaque", "Full course map", "Single signature hole", "City or coastline map", "Custom piece"])
-    body = f"""
+    body = banners() + f"""
 <div class="hero" id="top">
   <div>
     <p class="eyebrow">Layered wood maps · cut & engraved by hand</p>

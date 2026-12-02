@@ -42,6 +42,28 @@
         "Year",
         "1988"
       ]
+    ],
+    "banners": [
+      {
+        "image": "banners/banner-maple.jpg",
+        "alt": "Two Way Miss Studio: custom laser cut wood maps of golf holes, golf courses and landmarks",
+        "link": "#shop"
+      },
+      {
+        "image": "banners/banner-seville.jpg",
+        "alt": "Layered wood map of Seville Golf & Country Club beside the Two Way Miss Studio logo",
+        "link": "listing/seville-full-course/"
+      },
+      {
+        "image": "banners/banner-lakes.jpg",
+        "alt": "Layered wood map of Bearskin Lake beside the Two Way Miss Studio logo",
+        "link": "./?c=city#shop"
+      },
+      {
+        "image": "banners/banner-santa-cruz.jpg",
+        "alt": "Layered wood map of the Santa Cruz, California coast beside the Two Way Miss Studio logo",
+        "link": "listing/santa-cruz-california/"
+      }
     ]
   },
   "delivered": [
